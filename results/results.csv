@@ -1,0 +1,5 @@
+run_id,experiment,dataset,model,fraction,pretrained,seed,epochs,imgsz,batch,map50,map50_95,precision,recall,params_m,gflops,train_min,finished
+E1_neu_yolov8n_f100_pt_s0,E1,neu,yolov8n,1.0,True,0,50,320,16,0.7301,0.4218,0.624,0.7171,3.14,8.8,14.0,2026-11-24T00:15:28
+E1_neu_yolov8n_f100_pt_s1,E1,neu,yolov8n,1.0,True,1,50,320,16,0.7612,0.4512,0.6974,0.7101,3.14,8.8,13.8,2026-11-24T00:29:51
+E1_neu_yolov8n_f100_pt_s2,E1,neu,yolov8n,1.0,True,2,50,320,16,0.7557,0.4415,0.687,0.7053,3.14,8.8,13.9,2026-11-24T00:44:16
+E1_neu_yolo11n_f100_pt_s0,E1,neu,yolo11n,1.0,True,0,50,320,16,0.747,0.4368,0.635,0.7448,2.61,6.6,14.8,2026-11-24T00:59:38

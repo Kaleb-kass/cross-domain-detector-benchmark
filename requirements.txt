@@ -1,0 +1,9 @@
+# Tested with Python 3.12.4 on Windows 11, NVIDIA GTX 1650 (4 GB).
+# Install PyTorch with CUDA first (https://pytorch.org), e.g.:
+#   pip install torch==2.3.1 torchvision --index-url https://download.pytorch.org/whl/cu121
+ultralytics==8.4.216
+huggingface_hub>=1.0
+opencv-python>=4.10
+pandas>=2.0
+matplotlib>=3.8
+pyyaml>=6.0

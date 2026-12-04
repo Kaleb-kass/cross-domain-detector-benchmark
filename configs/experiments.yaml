@@ -1,0 +1,53 @@
+# Experiment plan. Every training run of the study is defined here.
+# scripts/run_experiments.py expands each experiment into runs (dataset x model x seed x fraction)
+# and skips runs that already have a row in results/results.csv.
+# Scope is sized for one 4 GB laptop GPU (no cloud): 48 training runs.
+
+defaults:
+  imgsz: 640
+  epochs: 50
+  seeds: [0, 1, 2]
+  fraction: 1.0        # share of the training list used (E2 varies this)
+  pretrained: true     # COCO-pretrained weights (E3 sets false)
+
+# Training/test input size per dataset where it differs from imgsz. NEU images are 200 x 200 px with
+# large defects, so upscaling them to 640 px would cost about 4x the compute for no extra detail.
+dataset_imgsz:
+  neu: 320
+
+# Model name -> Ultralytics weights / config and batch size that fits in 4 GB at 640 px.
+models:
+  yolov8n:  {weights: yolov8n.pt,  scratch: yolov8n.yaml,  batch: 16}
+  yolo11n:  {weights: yolo11n.pt,  scratch: yolo11n.yaml,  batch: 16}
+  yolo26n:  {weights: yolo26n.pt,  scratch: yolo26n.yaml,  batch: 16}
+  rtdetr-l: {weights: rtdetr-l.pt, scratch: rtdetr-l.yaml, batch: 4}
+
+experiments:
+  E1:   # cross-domain benchmark (industrial), YOLO models
+    datasets: [neu, gc10, pcb]
+    models: [yolov8n, yolo11n, yolo26n]
+
+  E1-rtdetr:   # transformer reference; NEU only (at 640 px RT-DETR-L exceeds the 4 GB GPU, NEU runs at 320)
+    datasets: [neu]
+    models: [rtdetr-l]
+
+  E1-voc:   # cross-domain benchmark (general scenes): VOC2007, YOLO models, one seed
+    datasets: [voc]
+    models: [yolov8n, yolo11n, yolo26n]
+    seeds: [0]
+
+  E2:   # data efficiency (100% comes from E1); one model, one seed to limit compute
+    datasets: [neu, gc10, pcb]
+    models: [yolo11n]
+    fractions: [0.1, 0.25, 0.5]
+    seeds: [0]
+
+  E3:   # training from scratch (pretrained counterpart comes from E1); one seed
+    datasets: [neu, gc10, pcb]
+    models: [yolo11n]
+    pretrained: false
+    seeds: [0]
+
+  E4:   # split leakage: random PCB split (board-disjoint counterpart comes from E1)
+    datasets: [pcb_random]
+    models: [yolo11n]

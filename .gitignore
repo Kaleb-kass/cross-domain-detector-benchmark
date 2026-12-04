@@ -1,0 +1,12 @@
+# Large or generated content (re-created by the scripts)
+datasets/
+results/runs/
+results/smoke/
+results/smoke*.csv
+*.pt
+legacy/videos/
+__pycache__/
+.ipynb_checkpoints/
+legacy/
+results/smoke*
+.venv/
